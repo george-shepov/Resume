@@ -114,7 +114,7 @@ def build():
         shutil.rmtree(SITE)
     SITE.mkdir(parents=True)
     (SITE / "index.html").write_text(rendered)
-    paths = [".nojekyll", "styles.css", "script.js", "assets/fridge-workstation.svg", "assets/giorgiy-shepov-headshot.jpg"]
+    paths = [".nojekyll", "styles.css", "script.js", "assets/giorgiy-shepov-headshot.jpg"]
     paths += [f"resumes/{filename(variant, ext)}" for variant in VARIANTS for ext in ("pdf", "docx")]
     for path in paths:
         target = SITE / path

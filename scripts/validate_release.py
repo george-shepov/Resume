@@ -86,7 +86,7 @@ def check_resumes():
 
 def main():
     downloads = {f"resumes/{filename(variant, extension)}" for variant in VARIANTS for extension in ("pdf", "docx")}
-    text_assets = {"index.html", ".nojekyll", "styles.css", "script.js", "assets/fridge-workstation.svg"}
+    text_assets = {"index.html", ".nojekyll", "styles.css", "script.js"}
     expected = text_assets | {"assets/giorgiy-shepov-headshot.jpg"} | downloads
     actual = {path.relative_to(SITE).as_posix() for path in SITE.rglob("*") if path.is_file()}
     assert actual == expected, f"Public file list differs: {actual ^ expected}"
