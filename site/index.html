@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Giorgiy Shepov, senior software engineer in Cleveland, Ohio. C#/.NET, APIs, data platforms, Azure, and applied AI.">
+  <meta name="theme-color" content="#101b19">
+  <meta property="og:title" content="Giorgiy Shepov | Senior Software Engineer">
+  <meta property="og:description" content="Software projects, career timeline, and downloadable resumes.">
+  <link rel="canonical" href="{{portfolio}}">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+  <title>{{name}} | {{title}}</title>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top">{{name}}</a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#resumes">Resumes</a><a href="#contact">Contact</a>
+      </nav>
+      <button type="button" id="themeToggle" class="icon-button" aria-label="Switch color theme" hidden>◐</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        <p class="label">{{location}}</p>
+        <h1 id="intro-title">{{name}}</h1>
+        <p class="hero-role">{{title}}</p>
+        <p class="hero-stack">C#/.NET · APIs &amp; data platforms · Applied AI</p>
+        <p class="intro">{{intro}}</p>
+        <p class="availability">{{availability}}</p>
+        <div class="actions">
+          <a class="button primary" href="#resumes">Download a resume <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/fridge-workstation.svg" width="480" height="270" alt="Illustration of a refrigerator repurposed as a computer workstation">
+      </figure>
+    </section>
+    <section class="credibility" aria-label="Career at a glance">
+      <div class="shell metrics">
+        <p><strong>20+</strong><span>Years in professional software development</span></p>
+        <p><strong>25+</strong><span>Years building technology solutions</span></p>
+        <p><strong>~20</strong><span>People led across engineering and delivery</span></p>
+      </div>
+    </section>
+    <section id="projects" class="shell section" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Selected work</h2>
+        <div class="filters" id="projectFilters" role="group" aria-label="Filter projects" hidden>{{filters}}</div>
+      </div>
+      <div class="project-grid" id="projectGrid">{{projects}}</div>
+    </section>
+    <section id="skills" class="band" aria-labelledby="skills-title">
+      <div class="shell section">
+        <div class="section-head"><h2 id="skills-title">Technical expertise</h2></div>
+        <div class="expertise">{{skills}}</div>
+        <div class="leadership"><h3>Engineering leadership</h3><p>{{leadership}}</p></div>
+      </div>
+    </section>
+    <section id="experience" class="shell section career" aria-labelledby="career-title">
+      <div class="section-head">
+        <h2 id="career-title">Career timeline</h2>
+        <button class="button" type="button" id="timelineToggle" hidden>Expand all roles</button>
+      </div>
+      <div class="timeline">{{timeline}}</div>
+    </section>
+    <section class="band" aria-labelledby="education-title">
+      <div class="shell section education">
+        <div>
+          <h2 id="education-title">Education</h2>
+          {{education}}
+        </div>
+        <div>
+          <h2>Publications</h2>
+          <p>{{publication}}</p>
+        </div>
+      </div>
+    </section>
+    <section id="resumes" class="shell section" aria-labelledby="resumes-title">
+      <div class="section-head">
+        <h2 id="resumes-title">Download resumes</h2>
+        <button type="button" class="button" id="printResume" hidden>Print portfolio</button>
+      </div>
+      <div class="resume-list">{{resumes}}</div>
+    </section>
+    <section id="contact" class="band" aria-labelledby="contact-title">
+      <div class="shell section contact">
+        <div><h2 id="contact-title">Contact</h2><p>{{location}} · Remote roles preferred</p></div>
+        <ul>
+          <li><a href="mailto:{{email}}">{{email}}</a></li>
+          <li><a href="tel:{{tel}}">{{phone}}</a></li>
+          <li><a href="{{linkedin}}">LinkedIn</a></li>
+          <li><a href="{{github}}">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>{{name}}</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

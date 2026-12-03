@@ -1,0 +1,13 @@
+dist/
+.venv/
+__pycache__/
+.firecrawl/
+.env
+.env.*
+*.zip
+*.tar
+*.tar.*
+*.key
+*.pem
+*.bak
+private/

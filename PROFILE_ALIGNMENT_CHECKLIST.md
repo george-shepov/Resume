@@ -1,74 +1,15 @@
-# Cross-Platform Profile Alignment Checklist
+# Profile alignment checklist
 
-Last updated: July 11, 2026
+Use [profile/profile.json](profile/profile.json) as the record for each update. Compare fields after any ATS import. Use Cleveland, Ohio as the public location and remote as the first work preference.
 
-Canonical copy: [PROFILE_SOURCE_OF_TRUTH.md](PROFILE_SOURCE_OF_TRUTH.md)
+| Platform | Fields to update |
+| --- | --- |
+| LinkedIn | Use the headline, About, and separated Experience entries in [LINKEDIN_PROFILE.md](LINKEDIN_PROFILE.md). Set Contact Info to the Proton address and current phone. Add the portfolio and GitHub to Featured. Set Open to Work to remote first. Enter Point Recognition when a date is confirmed if the form requires one. |
+| Indeed | Upload the [canonical ATS DOCX](resumes/giorgiy-shepov-canonical-ats.docx). Paste the Indeed title and summary. Fill missing roles from the full history and review each imported date, employer, and contact field. |
+| Monster | Replace the uploaded resume with the canonical DOCX or PDF. Paste the Monster title and summary. Remove parser-created duplicates and update contact and work preferences. |
+| OhioMeansJobs | Replace the resume, update occupation/title and summary, then reconcile employment, education, skills, and remote preference. |
+| Upwork | Set the title and overview, add relevant verified project links, update skills and availability, and use the career record for contract history. |
+| GitHub | Keep the profile repository README in sync with [the generated copy](profile/GITHUB_PROFILE.md). Use verified public links for pinned projects. |
+| Professional Facebook | Update Work and Bio, list Cleveland as the public location, and add the public portfolio link. |
 
-## Completed
-
-- [x] GitHub profile README aligned
-- [x] GitHub Resume repository contains canonical profile source of truth
-- [x] Primary public contact standardized to `440-601-8001` and `gshepov@proton.me`
-- [x] Primary title standardized to `Senior Software Engineer | .NET, APIs, Data Platforms, AI & Automation`
-
-## LinkedIn
-
-- [ ] Replace headline with canonical extended headline
-- [ ] Replace About section
-- [ ] Align current role to `Independent Software Development / LODEX Software`
-- [ ] Verify every role from 2003-present
-- [ ] Verify skills order
-- [ ] Add Featured links for portfolio, GitHub, FieldKit, DIW, and safe Legal Assistant demo
-- [ ] Verify contact email and phone
-- [ ] Remove broken or outdated portfolio links
-
-## Indeed
-
-- [ ] Replace incomplete resume; connected profile currently exposes only `Software Developer 3`
-- [ ] Upload canonical ATS DOCX
-- [ ] Verify every parsed employer, title, date, and bullet
-- [ ] Add job-board summary
-- [ ] Add prioritized skills
-- [ ] Remove duplicates and obsolete email addresses
-- [ ] Align job preferences for remote, full-time, contract, and appropriate senior/mid roles
-
-## Monster
-
-- [ ] Upload canonical ATS resume
-- [ ] Replace summary
-- [ ] Restore full 2003-present history
-- [ ] Add prioritized skills
-- [ ] Verify contact information and portfolio
-- [ ] Remove parser duplicates
-
-## OhioMeansJobs
-
-- [ ] Upload canonical ATS resume
-- [ ] Align title and professional summary
-- [ ] Restore complete employment history
-- [ ] Align education and skills
-- [ ] Align remote, contract, consulting, C2C, and full-time preferences
-
-## Facebook professional profile/page
-
-- [ ] Add professional bio
-- [ ] Add LODEX Software current-work entry
-- [ ] Link working portfolio and GitHub
-- [ ] Add professional Featured items
-- [ ] Keep public professional presentation separate from personal posting
-
-## Upwork
-
-- [ ] Set canonical Upwork title
-- [ ] Add Upwork overview
-- [ ] Add skills matching the source-of-truth priority
-- [ ] Add portfolio items for .NET/API, AI automation, data platforms, and deployment
-- [ ] Use clear screenshots and distinguish live products, demos, and concepts
-- [ ] Verify availability and contact-routing settings
-
-## Portfolio transition
-
-- [ ] Keep `https://george-shepov.github.io/Resume/` as the working profile link
-- [ ] Replace `giorgiy-shepov.com`
-- [ ] Verify DNS and SSL
-- [ ] Switch all profiles to `https://giorgiy-shepov.com` only after the replacement passes health and link checks
+Keep original records and disputed source material outside the public repositories. Run the documented build and release validation after changing profile data or resume artifacts.

@@ -1,0 +1,67 @@
+{
+  "name": "Giorgiy Shepov",
+  "title": "Senior Software Engineer",
+  "headline": "Senior Software Engineer | C#/.NET, APIs, SQL & Data Platforms | Azure, Docker, AI Automation | Full-Stack Technical Lead",
+  "location": "Cleveland, Ohio",
+  "phone": "440-601-8001",
+  "tel": "+14406018001",
+  "email": "gshepov@proton.me",
+  "github": "https://github.com/george-shepov",
+  "linkedin": "https://www.linkedin.com/in/giorgiy-shepov",
+  "portfolio": "https://george-shepov.github.io/Resume/",
+  "availability": "Open to remote full-time roles, contracts, and consulting.",
+  "experience_claim": "20+ years of professional software development",
+  "technology_claim": "25+ years building technology solutions",
+  "founding": "Founded LODEX in October 2000. Consulting and product work continued intermittently alongside employee and contract roles. Current independent development focus began in July 2023.",
+  "intro": "I build enterprise software, data platforms, and AI-enabled products. My deepest experience is in C#/.NET and SQL Server, with recent work in Python/FastAPI, TypeScript, cloud delivery, and document intelligence.",
+  "leadership": "Directed a cross-functional team of approximately 20 engineers, QA analysts, project staff, and network specialists in telecom and cloud application development. I’ve also led day-to-day development coordination, product delivery, and release planning while staying hands-on.",
+  "skills": {
+    "Application engineering": "C#, .NET, ASP.NET Core, REST APIs, Python, FastAPI, TypeScript, Vue, Angular, Next.js",
+    "Data and integration": "SQL Server, T-SQL, PostgreSQL, MongoDB, ETL, SSIS, SSRS, SSAS, SOAP",
+    "AI applications": "LLM APIs, prompt engineering, structured outputs, document extraction and summarization, RAG, embeddings, Qdrant, ChromaDB, LangChain, LangGraph, MCP, evaluation rubrics and response ranking",
+    "Delivery and security": "Azure, AWS Lambda, Docker, GitHub Actions, Azure DevOps, CI/CD, Selenium, Playwright, OAuth 2.1 with PKCE, tenant isolation, webhook verification",
+    "Technical leadership": "Architecture, product ownership, stakeholder alignment, Agile delivery, cross-functional teams, modernization, release planning"
+  },
+  "experience": [
+    {"id":"lodex","org":"LODEX Software","role":"Founder and Senior Software Engineer","kind":"Independent development and consulting","dates":"Jul 2023–Present","bullets":[
+      {"id":"agents","text":"Build web and phone AI agents for intake and follow-up using OpenAI Realtime, tool calls, Twilio, and a shared communications ledger. Use signed webhooks, consent checks, and idempotent handling."},
+      {"id":"mcp","text":"Built a read-only Model Context Protocol (MCP) connector with OAuth 2.1 and PKCE, tenant-scoped retrieval, source links, and server-side credential handling."},
+      {"id":"rag","text":"Develop Python/FastAPI document workflows for ingestion, parsing, chunking, embeddings, vector retrieval, cited answers, structured extraction, and summarization."},
+      {"id":"evaluation","text":"Compare local and cloud model outputs using evaluation rubrics, response ranking, and human feedback to refine prompts and workflows."},
+      {"id":"delivery","text":"Release and support services using Docker, GitHub Actions, regression checks, deployment smoke checks, and production diagnostics."},
+      {"id":"web","text":"Build full-stack products with ASP.NET Core, REST APIs, SQL, and TypeScript. Developed a marketplace companion API and browser-based tools with offline support."},
+      {"id":"docket","text":"Build docket ingestion and analysis workflows with change detection, versioned source records, and searchable timelines."}
+    ]},
+    {"id":"kag","org":"KAG Logistics","role":"Software Developer III","kind":"Employee","dates":"Jul 2021–Jul 2023","bullets":[{"text":"Modernized TripFocus APIs and .NET services, co-managed Azure resources, and led daily developer coordination."},{"text":"Reduced regression-testing time by approximately 40% with reusable C# and Selenium utilities integrated into Azure DevOps CI."}]},
+    {"id":"harley","org":"TEKsystems / Harley-Davidson","role":"Application Developer","kind":"Contract via TEKsystems","dates":"Jan 2021–Jun 2021","bullets":[{"text":"Delivered release features and fixed defects in the Talon dealer-support system using C#, Windows Forms, and SQL Server."}]},
+    {"id":"intellicorp","org":"IntelliCorp Records","role":"Application Developer","kind":"Contract","dates":"Oct 2019–Mar 2020","bullets":[{"text":"Built a .NET integration with the IIX SOAP API for motor vehicle records, moving credential handling into a reusable .NET Core AWS Lambda function."}]},
+    {"id":"felux","org":"FeLUX","role":"Senior Software Engineer","kind":"Steel-trading platform engagement","dates":"Jul 2018–Feb 2019","bullets":[{"text":"Led full-stack development for steel-trading portals using ASP.NET, Angular, Vue, REST APIs, and SQL Server. Coordinated requirements, delivery, and deployment."}]},
+    {"id":"majestic","org":"Majestic Steel","role":"Software development","kind":"Steel industry project work","dates":"2018–2019","bullets":[{"text":"Worked on software for steel-business workflows during a period that also included the FeLUX engagement."}]},
+    {"id":"greatlakes","org":"Great Lakes Integrated","role":"Director of Technology","kind":"Technology leadership","dates":"2017","bullets":[]},
+    {"id":"cloudroute","org":"CloudRoute","role":"Application Development Leadership and Consulting","kind":"Consulting and product delivery","dates":"2016–2017","bullets":[{"text":"Led delivery and architecture for the COMPASS cloud ERP platform using C#, ASP.NET MVC, SQL Server, and Azure. Coordinated cloud deployments and distributed development."}]},
+    {"id":"broadvox","org":"Broadvox","role":"Director of Application Development","kind":"Engineering leadership","dates":"2015","bullets":[{"text":"Directed approximately 20 engineers, QA analysts, project staff, and network specialists. Coordinated roadmap, requirements, and releases with business stakeholders."}]},
+    {"id":"compello","org":"Compellotech Consulting","role":"Consultant, Project Manager and Software Developer","kind":"Consulting","dates":"2012–2014","bullets":[{"text":"Delivered vendor-management tools, MVC web and mobile applications, the AngularJS Blueprinter application, and business portals across concurrent engagements."},{"text":"Built a SQL Server and C# depreciation engine for an Ernst & Young engagement, reducing processing from nearly 24 hours to approximately 40 minutes."}]},
+    {"id":"price","org":"Price for Profit","role":"Software Developer and Analyst","kind":"Application development","dates":"Aug 2010–Sep 2012","bullets":[{"text":"Enhanced a B2B pricing analytics platform with ASP.NET MVC, SQL Server, and SSAS, improving reporting and performance."}]},
+    {"id":"cmsd","org":"Cleveland Metropolitan School District","role":"SQL and Application Developer","kind":"Contract","dates":"Feb 2010–Aug 2010","bullets":[{"text":"Built SQL Server integrations, ETL workflows, SSIS packages and SSRS reports. Upgraded databases and tuned performance."}]},
+    {"id":"alcoa","org":"Alcoa","role":"Software Developer","kind":"Contract","dates":"Apr 2008–Feb 2010","bullets":[{"text":"Built ASP.NET, C#, and SQL Server applications for executive initiatives, HR, global sales analysis, contract review, and reporting."}]},
+    {"id":"litigation","org":"Litigation Management, Inc.","role":"Application Developer","kind":"Application development","dates":"Apr 2006–Apr 2008","bullets":[{"text":"Developed records acquisition services, vendor integrations, and reporting automation. Maintained the RATPI service and Windows and web applications."}]},
+    {"id":"flight","org":"Flight Options / Flexjet","role":"Web Application Developer","kind":"Contract","dates":"Oct 2005–Apr 2006","bullets":[{"text":"Developed CAMP Operations interfaces, data-layer components, and reports with ASP.NET, C#/VB.NET, SQL Server, and Crystal Reports."}]},
+    {"id":"bridgestone","org":"Bridgestone / Firestone","role":"Application Developer","kind":"Contract","dates":"Aug 2005–Oct 2005","bullets":[{"text":"Developed the Mold Shipment Information System and supporting application and data components."}]},
+    {"id":"neohs","org":"North East Ohio Health Services","role":"Information Technology Specialist","kind":"IT and application development","dates":"Aug 2003–Aug 2005","bullets":[{"text":"Built healthcare HR, outreach, fundraising, and reporting applications. Supported production systems, databases, infrastructure, and users."}]},
+    {"id":"point","org":"Point Recognition","role":"Developer","kind":"Application development","dates":"","bullets":[{"text":"Worked on SAML integration and rewards-system development."}]}
+  ],
+  "education": [
+    {"degree":"MBA, International Management","school":"Cleveland State University","year":"2009"},
+    {"degree":"BBA, Management Information Systems","school":"Cleveland State University","year":"2005"}
+  ],
+  "publication": "Author of three published technical books.",
+  "projects": [
+    {"name":"LODEX","group":"AI & platforms","stack":"AI agents, Twilio, APIs","description":"Service intake and operations software that connects web, voice, SMS, and project workflows.","links":[{"label":"Visit LODEX","url":"https://lodex.work/"}]},
+    {"name":"FieldKit","group":"Web apps","stack":"Go, PWAs, offline storage","description":"An offline-first launcher and suite for training, productivity, and field work.","links":[{"label":"Open FieldKit","url":"https://fieldkit.giorgiy.org/"}]},
+    {"name":"Professional Legal & Tax Assistant","group":"AI & platforms","stack":"FastAPI, Next.js, Qdrant, Docker","description":"Document workflows with structured extraction, retrieval, source citations, and controlled access.","links":[{"label":"Visit project site","url":"https://legal.giorgiy.org/"}]},
+    {"name":"Docket Intelligence Workbench","group":"Data & integration","stack":"Python, ingestion, audit history","description":"Record normalization, change detection, versioned snapshots, and searchable timelines.","links":[]},
+    {"name":"OneOf Listing Assistant","group":"Data & integration","stack":"ASP.NET Core, IndexedDB, marketplace APIs","description":"Phone-first inventory capture and structured listing preparation, with a protected companion API for publishing.","links":[{"label":"View public source","url":"https://github.com/george-shepov/OneOf-Listing-Assistant"}]},
+    {"name":"GiOSS Chat Arena","group":"AI & platforms","stack":"FastAPI, Vue/Vite, LLM APIs","description":"A multi-provider chat prototype for comparing streamed responses from cloud and local language models.","links":[]},
+    {"name":"Developer Interview Prep","group":"Web apps","stack":"JavaScript, service worker, PWA","description":"An installable study app with searchable decks, bookmarks, notes, and offline access.","links":[{"label":"Open study app","url":"https://fieldkit.giorgiy.org/developer-interview-prep/"},{"label":"View public source","url":"https://github.com/george-shepov/developer-interview-prep"}]}
+  ]
+}
