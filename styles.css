@@ -90,6 +90,9 @@ h3 { line-height: 1.28; }
 .resume-list { border-top: 1px solid var(--line); }
 .resume-item { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
 .resume-links { display: flex; gap: .5rem; }
+.contact { align-items: start; }
+.contact-profile { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.contact-photo { display: block; width: 7rem; height: auto; border-radius: .75rem; }
 .contact ul { padding: 0; list-style: none; margin: 0; display: grid; gap: .55rem; }
 .footer { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; color: var(--muted); }
 @media (max-width: 800px) {
@@ -110,7 +113,7 @@ h3 { line-height: 1.28; }
 }
 @media print {
   :root { color-scheme: light; --text: #111; --muted: #444; --bg: white; --band: white; --surface: white; --accent: #17472b; --line: #aaa; }
-  .site-header, .hero-art, .actions, .filters, #printResume, #timelineToggle, .footer { display: none; }
+  .site-header, .hero-art, .contact-photo, .actions, .filters, #printResume, #timelineToggle, .footer { display: none; }
   .hero, .section { padding-block: .7rem; }
   .shell { width: 100%; }
 }
