@@ -56,9 +56,9 @@
   ],
   "publication": "Author of three published technical books.",
   "publications": [
-    {"title":"Mastering AI Prompt Engineering","subtitle":"From Idea to Full App in a Single Prompt","date":"January 2, 2025","pages":125,"formats":"Kindle, paperback, hardcover","isbn":"9798304470438","asin":"B0DSLFVJKG","url":"https://www.amazon.com/dp/B0DSLFVJKG"},
-    {"title":"Master Game Development","subtitle":"Build Your Own Angry Birds Clone with Unity","date":"January 9, 2025","pages":147,"formats":"Kindle","asin":"B0DSPSL8YR","url":"https://www.amazon.com/dp/B0DSPSL8YR"},
-    {"title":"Learning TypeScript with Azure Functions","subtitle":"","date":"January 5, 2025","pages":81,"formats":"Kindle, paperback","isbn":"9798305741445","asin":"B0DSC4X6VH","url":"https://www.amazon.com/dp/B0DSC4X6VH"}
+    {"title":"Mastering AI Prompt Engineering","subtitle":"From Idea to Full App in a Single Prompt","date":"January 2, 2025","pages":125,"formats":"Kindle, paperback, hardcover","isbn":"9798304470438","asin":"B0DSLFVJKG","url":"https://www.amazon.com/dp/B0DSLFVJKG","cover":"assets/book-ai.webp"},
+    {"title":"Master Game Development","subtitle":"Build Your Own Angry Birds Clone with Unity","date":"January 9, 2025","pages":147,"formats":"Kindle","asin":"B0DSPSL8YR","url":"https://www.amazon.com/dp/B0DSPSL8YR","cover":"assets/book-unity.webp"},
+    {"title":"Learning TypeScript with Azure Functions","subtitle":"","date":"January 5, 2025","pages":81,"formats":"Kindle, paperback","isbn":"9798305741445","asin":"B0DSC4X6VH","url":"https://www.amazon.com/dp/B0DSC4X6VH","cover":"assets/book-azure.webp"}
   ],
   "projects": [
     {"name":"LODEX","group":"AI & platforms","stack":"AI agents, Twilio, APIs","description":"Service intake and operations software that connects web, voice, SMS, and project workflows.","links":[{"label":"Visit LODEX","url":"https://lodex.work/"}]},

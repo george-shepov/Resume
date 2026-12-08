@@ -88,12 +88,16 @@ def main():
     downloads = {f"resumes/{filename(variant, extension)}" for variant in VARIANTS for extension in ("pdf", "docx")}
     text_assets = {"index.html", ".nojekyll", "styles.css", "script.js"}
     expected = text_assets | {"assets/giorgiy-shepov-headshot.jpg", "assets/giorgiy-shepov-portrait.webp"} | downloads
+    expected |= {book["cover"] for book in PROFILE["publications"]}
     actual = {path.relative_to(SITE).as_posix() for path in SITE.rglob("*") if path.is_file()}
     assert actual == expected, f"Public file list differs: {actual ^ expected}"
     homepage = (SITE / "index.html").read_text()
     assert "{{" not in homepage
     for book in PROFILE["publications"]:
         assert book["title"] in homepage, f"Missing publication: {book['title']}"
+        assert f'src="{book["cover"]}"' in homepage, f"Missing cover: {book['title']}"
+        cover_bytes = (SITE / book["cover"]).read_bytes()
+        assert cover_bytes[:4] == b"RIFF" and cover_bytes[8:12] == b"WEBP", book["cover"]
         assert book["url"] in homepage, f"Missing Amazon link: {book['title']}"
         assert book["date"] in homepage, f"Missing publication date: {book['title']}"
         if book["subtitle"]:

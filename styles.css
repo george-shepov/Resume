@@ -130,3 +130,11 @@ h3 { line-height: 1.28; }
 }
 .timeline-static { padding: .85rem .25rem .85rem 1.45rem; border-bottom: 1px solid var(--line); }
 .timeline-static .role-meta { margin-left: 0; }
+
+/* Published books */
+.publication { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: start; gap: 1rem; padding-block: .8rem; }
+.publication-cover { display: block; width: 100%; }
+.publication-cover img { display: block; width: 100%; height: auto; border-radius: .25rem; box-shadow: 0 4px 14px #0003; }
+.publication h3 { margin: 0 0 .25rem; }
+.publication p { margin: .25rem 0; }
+@media (max-width: 420px) { .publication { grid-template-columns: 5.5rem minmax(0, 1fr); gap: .75rem; } }

@@ -98,7 +98,10 @@ def render_publication(book):
     subtitle = f'<p>{escape(book["subtitle"])}</p>' if book["subtitle"] else ""
     details = f'{book["date"]} · {book["pages"]} pages · {book["formats"]}'
     identifier = f'ISBN-13: {book["isbn"]}' if book.get("isbn") else f'ASIN: {book["asin"]}'
-    return f'<article><h3>{escape(book["title"])}</h3>{subtitle}<p>{escape(details)}</p><p>{escape(identifier)}</p><a href="{escape(book["url"], quote=True)}">View on Amazon ↗</a></article>'
+    url = escape(book["url"], quote=True)
+    title = escape(book["title"])
+    cover = escape(book["cover"], quote=True)
+    return f'<article class="publication"><a class="publication-cover" href="{url}" aria-label="View {title} on Amazon"><img src="{cover}" alt="Cover of {title}" loading="lazy" decoding="async"></a><div><h3>{title}</h3>{subtitle}<p>{escape(details)}</p><p>{escape(identifier)}</p><a href="{url}">View on Amazon ↗</a></div></article>'
 
 
 def build():
@@ -123,6 +126,7 @@ def build():
     SITE.mkdir(parents=True)
     (SITE / "index.html").write_text(rendered)
     paths = [".nojekyll", "styles.css", "script.js", "assets/giorgiy-shepov-headshot.jpg", "assets/giorgiy-shepov-portrait.webp"]
+    paths += [book["cover"] for book in p["publications"]]
     paths += [f"resumes/{filename(variant, ext)}" for variant in VARIANTS for ext in ("pdf", "docx")]
     for path in paths:
         target = SITE / path
