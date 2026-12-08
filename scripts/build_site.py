@@ -94,6 +94,11 @@ def render_download(variant):
     return f'<article class="resume-item"><h3>{escape(variant["name"])}</h3><div class="resume-links">{links}</div></article>'
 
 
+def render_publication(book):
+    subtitle = f'<p>{escape(book["subtitle"])}</p>' if book["subtitle"] else ""
+    return f'<article><h3>{escape(book["title"])}</h3>{subtitle}</article>'
+
+
 def build():
     p = PROFILE
     groups = ["all", *dict.fromkeys(project["group"] for project in p["projects"])]
@@ -106,6 +111,7 @@ def build():
         skills="\n".join(f'<article><h3>{escape(name)}</h3><p>{escape(values)}</p></article>' for name, values in p["skills"].items()),
         timeline="\n".join(render_role(role, index) for index, role in enumerate(p["experience"])),
         education="\n".join(f'<article><h3>{escape(item["degree"])}</h3><p>{escape(item["school"])} · {item["year"]}</p></article>' for item in p["education"]),
+        publications="\n".join(render_publication(book) for book in p["publications"]),
         resumes="\n".join(map(render_download, VARIANTS)),
     )
     template = (ROOT / "site/index.html").read_text()

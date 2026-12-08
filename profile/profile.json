@@ -55,6 +55,11 @@
     {"degree":"BBA, Management Information Systems","school":"Cleveland State University","year":"2005"}
   ],
   "publication": "Author of three published technical books.",
+  "publications": [
+    {"title":"Mastering AI Prompt Engineering","subtitle":"From Idea to Full App in a Single Prompt"},
+    {"title":"Master Game Development","subtitle":"Build Your Own Angry Birds Clone with Unity"},
+    {"title":"Learning TypeScript with Azure Functions","subtitle":""}
+  ],
   "projects": [
     {"name":"LODEX","group":"AI & platforms","stack":"AI agents, Twilio, APIs","description":"Service intake and operations software that connects web, voice, SMS, and project workflows.","links":[{"label":"Visit LODEX","url":"https://lodex.work/"}]},
     {"name":"FieldKit","group":"Web apps","stack":"Go, PWAs, offline storage","description":"An offline-first launcher and suite for training, productivity, and field work.","links":[{"label":"Open FieldKit","url":"https://fieldkit.giorgiy.org/"}]},

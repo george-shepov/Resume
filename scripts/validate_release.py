@@ -92,6 +92,10 @@ def main():
     assert actual == expected, f"Public file list differs: {actual ^ expected}"
     homepage = (SITE / "index.html").read_text()
     assert "{{" not in homepage
+    for book in PROFILE["publications"]:
+        assert book["title"] in homepage, f"Missing publication: {book['title']}"
+        if book["subtitle"]:
+            assert book["subtitle"] in homepage, f"Missing publication subtitle: {book['title']}"
     parser = SiteLinks()
     parser.feed(homepage)
     assert set(parser.downloads) == downloads and len(parser.downloads) == len(downloads)
