@@ -94,6 +94,8 @@ def main():
     assert "{{" not in homepage
     for book in PROFILE["publications"]:
         assert book["title"] in homepage, f"Missing publication: {book['title']}"
+        assert book["url"] in homepage, f"Missing Amazon link: {book['title']}"
+        assert book["date"] in homepage, f"Missing publication date: {book['title']}"
         if book["subtitle"]:
             assert book["subtitle"] in homepage, f"Missing publication subtitle: {book['title']}"
     parser = SiteLinks()

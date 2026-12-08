@@ -96,7 +96,9 @@ def render_download(variant):
 
 def render_publication(book):
     subtitle = f'<p>{escape(book["subtitle"])}</p>' if book["subtitle"] else ""
-    return f'<article><h3>{escape(book["title"])}</h3>{subtitle}</article>'
+    details = f'{book["date"]} · {book["pages"]} pages · {book["formats"]}'
+    identifier = f'ISBN-13: {book["isbn"]}' if book.get("isbn") else f'ASIN: {book["asin"]}'
+    return f'<article><h3>{escape(book["title"])}</h3>{subtitle}<p>{escape(details)}</p><p>{escape(identifier)}</p><a href="{escape(book["url"], quote=True)}">View on Amazon ↗</a></article>'
 
 
 def build():
