@@ -89,6 +89,8 @@ def main():
     text_assets = {"index.html", ".nojekyll", "styles.css", "script.js"}
     expected = text_assets | {"assets/giorgiy-shepov-headshot.jpg", "assets/giorgiy-shepov-portrait.webp"} | downloads
     expected |= {book["cover"] for book in PROFILE["publications"]}
+    diplomas = {item["diploma"] for item in PROFILE["education"] if item.get("diploma")}
+    expected |= diplomas
     actual = {path.relative_to(SITE).as_posix() for path in SITE.rglob("*") if path.is_file()}
     assert actual == expected, f"Public file list differs: {actual ^ expected}"
     homepage = (SITE / "index.html").read_text()
@@ -102,6 +104,10 @@ def main():
         assert book["date"] in homepage, f"Missing publication date: {book['title']}"
         if book["subtitle"]:
             assert book["subtitle"] in homepage, f"Missing publication subtitle: {book['title']}"
+    for diploma in diplomas:
+        assert f'src="{diploma}"' in homepage and f'href="{diploma}"' in homepage, diploma
+        image_bytes = (SITE / diploma).read_bytes()
+        assert image_bytes[:4] == b"RIFF" and image_bytes[8:12] == b"WEBP", diploma
     parser = SiteLinks()
     parser.feed(homepage)
     assert set(parser.downloads) == downloads and len(parser.downloads) == len(downloads)
