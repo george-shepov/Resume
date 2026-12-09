@@ -17,7 +17,7 @@ I build enterprise software, data platforms, and AI-enabled products. My deepest
 
 Open to remote full-time roles, contracts, and consulting.
 
-- [Portfolio and downloadable resumes](https://george-shepov.github.io/Resume/)
+- [Portfolio and downloadable resumes](https://giorgiy.org/)
 - [Full career history](https://github.com/george-shepov/Resume/blob/main/FULL_CAREER_HISTORY.md)
 - [LinkedIn](https://www.linkedin.com/in/giorgiy-shepov)
 - [gshepov@proton.me](mailto:gshepov@proton.me) · [440-601-8001](tel:+14406018001) · Cleveland, Ohio
