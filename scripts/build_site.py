@@ -115,7 +115,12 @@ def build():
         projects="\n".join(map(render_project, p["projects"])),
         skills="\n".join(f'<article><h3>{escape(name)}</h3><p>{escape(values)}</p></article>' for name, values in p["skills"].items()),
         timeline="\n".join(render_role(role, index) for index, role in enumerate(p["experience"])),
-        education="\n".join(f'<article><h3>{escape(item["degree"])}</h3><p>{escape(item["school"])} · {item["year"]}</p></article>' for item in p["education"]),
+        education="\n".join(
+            f'<article><h3>{escape(item["degree"])}</h3>'
+            f'<p>{escape(item["school"])} · {item["year"]}</p>'
+            f'<p>{escape(item["honors"])} · GPA {escape(item["gpa"])}</p></article>'
+            for item in p["education"]
+        ),
         publications="\n".join(render_publication(book) for book in p["publications"]),
         resumes="\n".join(map(render_download, VARIANTS)),
     )
