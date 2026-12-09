@@ -104,6 +104,24 @@ def render_publication(book):
     return f'<article class="publication"><a class="publication-cover" href="{url}" aria-label="View {title} on Amazon"><img src="{cover}" alt="Cover of {title}" loading="lazy" decoding="async"></a><div><h3>{title}</h3>{subtitle}<p>{escape(details)}</p><p>{escape(identifier)}</p><a href="{url}">View on Amazon ↗</a></div></article>'
 
 
+def render_education(item):
+    degree = escape(item["degree"])
+    diploma = ""
+    if item.get("diploma"):
+        path = escape(item["diploma"], quote=True)
+        diploma = (
+            f'<a class="education-diploma" href="{path}">'
+            f'<img src="{path}" alt="View the {degree} diploma at full size" '
+            'width="1280" height="960" loading="lazy" decoding="async"></a>'
+        )
+    return (
+        f'<article><h3>{degree}</h3>'
+        f'<p>{escape(item["school"])} · {item["year"]}</p>'
+        f'<p>{escape(item["honors"])} · GPA {escape(item["gpa"])}</p>'
+        f'{diploma}</article>'
+    )
+
+
 def build():
     p = PROFILE
     groups = ["all", *dict.fromkeys(project["group"] for project in p["projects"])]
@@ -115,12 +133,7 @@ def build():
         projects="\n".join(map(render_project, p["projects"])),
         skills="\n".join(f'<article><h3>{escape(name)}</h3><p>{escape(values)}</p></article>' for name, values in p["skills"].items()),
         timeline="\n".join(render_role(role, index) for index, role in enumerate(p["experience"])),
-        education="\n".join(
-            f'<article><h3>{escape(item["degree"])}</h3>'
-            f'<p>{escape(item["school"])} · {item["year"]}</p>'
-            f'<p>{escape(item["honors"])} · GPA {escape(item["gpa"])}</p></article>'
-            for item in p["education"]
-        ),
+        education="\n".join(map(render_education, p["education"])),
         publications="\n".join(render_publication(book) for book in p["publications"]),
         resumes="\n".join(map(render_download, VARIANTS)),
     )
@@ -132,6 +145,7 @@ def build():
     (SITE / "index.html").write_text(rendered)
     paths = [".nojekyll", "styles.css", "script.js", "assets/giorgiy-shepov-headshot.jpg", "assets/giorgiy-shepov-portrait.webp"]
     paths += [book["cover"] for book in p["publications"]]
+    paths += [item["diploma"] for item in p["education"] if item.get("diploma")]
     paths += [f"resumes/{filename(variant, ext)}" for variant in VARIANTS for ext in ("pdf", "docx")]
     for path in paths:
         target = SITE / path

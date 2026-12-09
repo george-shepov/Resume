@@ -96,7 +96,9 @@ h3 { line-height: 1.28; }
 .role-detail ul { margin: .35rem 0; padding-left: 1.2rem; }
 .education, .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
 .education h2, .contact h2 { margin-bottom: 1rem; }
-.education article + article { margin-top: .9rem; }
+.education article + article { margin-top: 1.6rem; }
+.education-diploma { display: block; width: min(100%, 23rem); margin-top: .65rem; }
+.education-diploma img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .45rem; }
 .resume-list { border-top: 1px solid var(--line); }
 .resume-item { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
 .resume-links { display: flex; gap: .5rem; }

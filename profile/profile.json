@@ -51,8 +51,8 @@
     {"id":"point","org":"Point Recognition","role":"Developer","kind":"Application development","dates":"","bullets":[{"text":"Worked on SAML integration and rewards-system development."}]}
   ],
   "education": [
-    {"degree":"MBA, International Management","school":"Cleveland State University","year":"2009","honors":"Dean’s List","gpa":"3.5"},
-    {"degree":"BBA, Management Information Systems","school":"Cleveland State University","year":"2005","honors":"Dean’s List","gpa":"3.5"}
+    {"degree":"MBA, International Management","school":"Cleveland State University","year":"2009","honors":"Dean’s List","gpa":"3.5","diploma":"assets/csu-mba-2009.webp"},
+    {"degree":"BBA, Management Information Systems","school":"Cleveland State University","year":"2005","honors":"Cum laude, Dean’s List","gpa":"3.5","diploma":"assets/csu-bba-2005.webp"}
   ],
   "publication": "Author of three published technical books.",
   "publications": [
