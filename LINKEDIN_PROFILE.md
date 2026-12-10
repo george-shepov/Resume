@@ -144,6 +144,6 @@ Developer · Application development
 
 Cleveland, Ohio · gshepov@proton.me · 440-601-8001
 
-- Portfolio https://george-shepov.github.io/Resume/
+- Portfolio https://giorgiy.org/
 - GitHub https://github.com/george-shepov
 - Job preferences: Remote first, full-time and contract.

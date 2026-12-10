@@ -1,0 +1,76 @@
+name: Deploy professional résumé to giorgiy.org
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_sha:
+        description: Immutable source commit to deploy or restore
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: giorgiy-resume-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DEPLOY_HOST: ${{ secrets.GIORGIY_VPS_HOST }}
+      DEPLOY_USER: ${{ secrets.GIORGIY_VPS_USER }}
+      DEPLOY_PORT: ${{ secrets.GIORGIY_VPS_PORT }}
+      DEPLOY_SHA: ${{ inputs.deploy_sha || github.sha }}
+      DEPLOY_ROOT: /srv/www/giorgiy.org
+      PUBLIC_URL: https://giorgiy.org
+    steps:
+      - name: Check out immutable source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.DEPLOY_SHA }}
+      - name: Validate deployment configuration
+        env:
+          SSH_KEY: ${{ secrets.GIORGIY_VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.GIORGIY_VPS_KNOWN_HOSTS }}
+        run: |
+          test -n "$DEPLOY_HOST" && test -n "$DEPLOY_USER" && test -n "$DEPLOY_PORT"
+          test -n "$SSH_KEY" && test -n "$KNOWN_HOSTS" && test -n "$DEPLOY_SHA"
+          test "$(git rev-parse HEAD)" = "$DEPLOY_SHA"
+      - name: Build and validate résumé
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+          GITHUB_SHA="$DEPLOY_SHA" python3 scripts/build_site.py
+          python3 scripts/validate_release.py
+          python3 - "$DEPLOY_SHA" <<'PY'
+          import json, pathlib, sys
+          path = pathlib.Path("dist/site/site-release.json")
+          data = json.loads(path.read_text())
+          assert data["commit"] == sys.argv[1]
+          PY
+          tar -C dist/site -czf /tmp/giorgiy-resume.tgz .
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.GIORGIY_VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.GIORGIY_VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/known_hosts ~/.ssh/deploy_key
+      - name: Upload and activate release
+        run: |
+          release_id="${GITHUB_RUN_ID}-${DEPLOY_SHA:0:12}"
+          release_path="$DEPLOY_ROOT/releases/$release_id"
+          scp -P "$DEPLOY_PORT" -i ~/.ssh/deploy_key /tmp/giorgiy-resume.tgz "$DEPLOY_USER@$DEPLOY_HOST:/tmp/giorgiy-resume.tgz"
+          ssh -p "$DEPLOY_PORT" -i ~/.ssh/deploy_key "$DEPLOY_USER@$DEPLOY_HOST" \
+            "set -eu; install -d -m 755 '$DEPLOY_ROOT'; install -d -m 755 '$release_path'; tar -xzf /tmp/giorgiy-resume.tgz -C '$release_path'; find '$release_path' -type d -exec chmod 755 {} +; find '$release_path' -type f -exec chmod 644 {} +; ln -s '$release_path' '$DEPLOY_ROOT/.current-$GITHUB_RUN_ID'; mv -Tf '$DEPLOY_ROOT/.current-$GITHUB_RUN_ID' '$DEPLOY_ROOT/current'; rm -f /tmp/giorgiy-resume.tgz"
+      - name: Verify uploaded release
+        run: |
+          payload="$(ssh -p "$DEPLOY_PORT" -i ~/.ssh/deploy_key "$DEPLOY_USER@$DEPLOY_HOST" "cat '$DEPLOY_ROOT/current/site-release.json'")"
+          printf '%s' "$payload" | python3 -c 'import json,sys; p=json.load(sys.stdin); expected=sys.argv[1]; assert p.get("commit")==expected, (p.get("commit"),expected); assert p.get("site")=="giorgiy-resume"' "$DEPLOY_SHA"

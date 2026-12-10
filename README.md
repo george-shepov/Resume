@@ -2,7 +2,7 @@
 
 **Senior Software Engineer | C#/.NET, APIs, SQL & Data Platforms | Azure, Docker, AI Automation | Full-Stack Technical Lead**
 
-[Open the interactive portfolio](https://george-shepov.github.io/Resume/) for projects, the career timeline, and resume downloads. Based in Cleveland, Ohio and open to remote engineering, contract, and consulting work.
+[Open the canonical résumé](https://giorgiy.org/) for the full career timeline, education, publications, diploma images, and résumé downloads. The portfolio lives at [portfolio.giorgiy.org](https://portfolio.giorgiy.org/). Based in Cleveland, Ohio and open to remote engineering, contract, and consulting work.
 
 ## Resume downloads
 
@@ -27,4 +27,4 @@ python3 scripts/validate_release.py
 python3 -m http.server 8000 --directory dist/site
 ```
 
-GitHub Pages builds from `main` and publishes only `dist/site`. The repository uses the GitHub Pages URL with relative asset and download paths. The separate legacy VPS source-copy workflow was retired. Each new public file must be named explicitly in the site build and validation.
+GitHub Actions validates pull requests. The canonical deployment is the manual VPS workflow, which creates an immutable release under `/srv/www/giorgiy.org/releases/`, atomically switches the `current` symlink, and verifies the uploaded release manifest. The shared-edge deployment verifies the public page, TLS, routing, and served commit at `https://giorgiy.org/`. The VPS workflow uses the `GIORGIY_VPS_HOST`, `GIORGIY_VPS_USER`, `GIORGIY_VPS_PORT`, `GIORGIY_VPS_SSH_KEY`, and `GIORGIY_VPS_KNOWN_HOSTS` repository secrets. Dispatch it with a prior immutable SHA to roll back. Each new public file must be named explicitly in the site build and validation.

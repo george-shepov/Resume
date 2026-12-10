@@ -1,9 +1,12 @@
 """Publish an explicit static site file list and derive public profile copy."""
 import html
 import json
+import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
+from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = json.loads((ROOT / "profile/profile.json").read_text())
@@ -143,6 +146,15 @@ def build():
         shutil.rmtree(SITE)
     SITE.mkdir(parents=True)
     (SITE / "index.html").write_text(rendered)
+    commit = os.environ.get("GITHUB_SHA") or subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+    ).strip()
+    (SITE / "site-release.json").write_text(json.dumps({
+        "commit": commit,
+        "deployedAt": datetime.now(timezone.utc).isoformat(),
+        "site": "giorgiy-resume",
+        "publicUrl": "https://giorgiy.org",
+    }, separators=(",", ":")) + "\n")
     paths = [".nojekyll", "styles.css", "script.js", "assets/giorgiy-shepov-headshot.jpg", "assets/giorgiy-shepov-portrait.webp"]
     paths += [book["cover"] for book in p["publications"]]
     paths += [item["diploma"] for item in p["education"] if item.get("diploma")]
@@ -151,7 +163,7 @@ def build():
         target = SITE / path
         target.parent.mkdir(exist_ok=True)
         shutil.copyfile(ROOT / path, target)
-    print(f"Built {len(paths) + 1} public files in {SITE.relative_to(ROOT)}")
+    print(f"Built {len(paths) + 2} public files in {SITE.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
