@@ -1,22 +1,3 @@
-const root = document.documentElement;
-const theme = document.getElementById('themeToggle');
-
-function setTheme(value) {
-  root.dataset.theme = value;
-  theme.setAttribute('aria-label', `Switch to ${value === 'light' ? 'dark' : 'light'} theme`);
-}
-
-let savedTheme;
-try { savedTheme = localStorage.getItem('resume-theme'); } catch { /* Theme remains available per visit. */ }
-setTheme(savedTheme === 'light' || savedTheme === 'dark'
-  ? savedTheme : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
-theme.hidden = false;
-theme.addEventListener('click', () => {
-  const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-  setTheme(next);
-  try { localStorage.setItem('resume-theme', next); } catch { /* Storage can be disabled. */ }
-});
-
 const filters = document.getElementById('projectFilters');
 filters.hidden = false;
 const cards = document.querySelectorAll('.project');
