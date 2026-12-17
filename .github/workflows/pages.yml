@@ -1,18 +1,14 @@
-name: Deploy professional portfolio to GitHub Pages
+name: Validate professional résumé site
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
+env:
+  PUBLIC_URL: https://giorgiy.org
 
 jobs:
   build:
@@ -31,22 +27,3 @@ jobs:
         run: python3 scripts/build_site.py
       - name: Validate public files
         run: python3 scripts/validate_release.py
-      - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist/site
-  deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy
-        uses: actions/deploy-pages@v4
-        id: deployment

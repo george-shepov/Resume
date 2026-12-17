@@ -86,14 +86,18 @@ def check_resumes():
 
 def main():
     downloads = {f"resumes/{filename(variant, extension)}" for variant in VARIANTS for extension in ("pdf", "docx")}
-    text_assets = {"index.html", ".nojekyll", "styles.css", "script.js"}
-    expected = text_assets | {"assets/giorgiy-shepov-headshot.jpg", "assets/giorgiy-shepov-portrait.webp"} | downloads
+    text_assets = {"index.html", ".nojekyll", "site-release.json", "styles.css", "script.js"}
+    expected = text_assets | {"site-release.json", "assets/giorgiy-shepov-headshot.jpg", "assets/giorgiy-shepov-portrait.webp"} | downloads
     expected |= {book["cover"] for book in PROFILE["publications"]}
     diplomas = {item["diploma"] for item in PROFILE["education"] if item.get("diploma")}
     expected |= diplomas
     actual = {path.relative_to(SITE).as_posix() for path in SITE.rglob("*") if path.is_file()}
     assert actual == expected, f"Public file list differs: {actual ^ expected}"
     homepage = (SITE / "index.html").read_text()
+    release = json.loads((SITE / "site-release.json").read_text())
+    assert re.fullmatch(r"[0-9a-f]{40}", release["commit"]), "Invalid release commit"
+    assert release["publicUrl"] == "https://giorgiy.org"
+    assert release["site"] == "giorgiy-resume"
     assert "{{" not in homepage
     for book in PROFILE["publications"]:
         assert book["title"] in homepage, f"Missing publication: {book['title']}"
